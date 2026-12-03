@@ -1,0 +1,7 @@
+mujoco>=3.1
+numpy
+matplotlib
+pillow
+imageio-ffmpeg
+# only for cad_extract.py (Windows + SolidWorks):
+# pywin32

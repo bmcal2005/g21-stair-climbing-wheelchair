@@ -1,0 +1,19 @@
+name,group,success,t_climb,end_phase,max_pitch,seat_err_climb,seat_err_rms_climb,seat_err_max,drive_peak_L,drive_peak_R,drive_rms,flip_peak_L,flip_peak_R,flip_rms,act_force_peak,act_speed_peak,slip_median,yaw_max,margin_p5,foot_clear_min_stairs,belly_hits
+Baseline: backward ascent; 100 kg; dry,baseline,True,40.4,landing,32.8,1.4,0.46,15.0,228.0,221.0,86.0,201.0,192.0,60.0,3500.0,82.9,0.019,0.1,0.164,0.07,0
+Design as drawn: forward ascent,direction,False,None,TIPPED,69.2,34.1,18.08,35.1,156.0,184.0,52.0,143.0,142.0,35.0,3319.0,23.7,0.101,0.1,-0.011,-0.154,0
+Backward; flippers stowed (no outriggers),direction,False,None,TIPPED,69.8,35.5,24.66,35.9,228.0,221.0,77.0,207.0,207.0,49.0,3500.0,42.8,0.068,0.1,0.171,0.07,0
+No seat lean at first step,mount lean,False,None,mount,0.8,nan,nan,0.6,368.0,365.0,nan,16.0,15.0,nan,3500.0,27.2,nan,0.1,nan,nan,0
+Seat lean 5 deg at first step,mount lean,True,40.9,landing,32.8,1.1,0.36,7.2,253.0,292.0,87.0,189.0,188.0,60.0,3500.0,80.8,0.021,0.1,0.163,0.132,0
+Seat lean 20 deg at first step,mount lean,True,40.3,landing,32.8,2.0,0.75,24.9,192.0,198.0,86.0,213.0,198.0,60.0,3500.0,84.0,0.02,0.1,0.163,0.005,0
+Smooth belt (no lugs): edge mu 0.8,friction,False,None,top,32.8,1.4,0.23,15.0,228.0,221.0,88.0,198.0,191.0,31.0,3500.0,42.6,0.926,0.1,0.131,0.07,0
+Edge mu 1.0,friction,False,None,TIPPED,66.4,1.4,0.36,24.2,400.0,400.0,90.0,600.0,600.0,50.0,3500.0,2363.3,0.129,0.4,0.165,0.07,0
+Worn/dusty: mu 0.6; edge 1.0,friction,False,None,mount,0.1,nan,nan,13.3,285.0,269.0,nan,15.0,15.0,nan,3500.0,40.7,nan,0.1,nan,nan,0
+Wet stairs: mu 0.5; edge 0.8,friction,False,None,mount,0.1,nan,nan,13.3,228.0,246.0,nan,14.0,14.0,nan,3500.0,40.7,nan,0.1,nan,nan,0
+Left half wet; right dry,friction,False,None,top,32.8,1.4,0.53,13.9,383.0,328.0,87.0,197.0,203.0,63.0,3500.0,42.8,0.088,0.7,0.156,0.073,0
+Rider 70 kg,rider,False,None,TIPPED,54.8,1.4,0.46,15.1,400.0,400.0,77.0,600.0,600.0,51.0,3500.0,7181.8,0.016,0.6,0.166,0.07,0
+Rider 120 kg,rider,True,40.6,landing,32.8,1.5,0.46,15.0,226.0,242.0,93.0,215.0,213.0,65.0,3500.0,92.2,0.021,0.1,0.16,0.07,0
+Seat actuator 10 mm/s,actuator,True,40.6,landing,32.8,8.6,2.44,19.7,214.0,211.0,86.0,197.0,214.0,63.0,3500.0,55.4,0.022,0.1,0.163,0.036,0
+Seat actuator 20 mm/s,actuator,True,40.4,landing,32.8,2.0,0.71,16.0,265.0,264.0,87.0,198.0,197.0,60.0,3500.0,62.8,0.02,0.1,0.164,0.067,0
+Leveling OFF (lean still used at mount),actuator,False,None,top,32.9,33.3,32.99,33.3,222.0,264.0,80.0,204.0,208.0,61.0,3500.0,45.1,0.853,0.5,0.068,0.018,0
+Drive limited to 120 N*m/side,motors,False,None,TIPPED,69.5,1.4,0.46,22.5,120.0,120.0,86.0,600.0,600.0,59.0,3500.0,2055.0,0.019,0.5,0.163,0.07,0
+Flipper limited to 100 N*m/side,motors,True,40.4,landing,32.8,2.2,0.56,15.0,228.0,221.0,88.0,100.0,100.0,47.0,3500.0,83.7,0.019,0.1,0.164,0.07,0
