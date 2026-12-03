@@ -124,5 +124,3 @@ ME139 Group 21: Bhavya Mamnani, Aryan, Sofia Sandoval, Victor Backouche.
 - SolidWorks-to-simulation pipeline
 - MuJoCo model and controllers
 - Scenario sweep and results analysis
-
-**Aryan:** stability hand calculations, seat gimbal, motor selection.
