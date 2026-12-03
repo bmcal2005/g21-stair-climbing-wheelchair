@@ -14,6 +14,8 @@ Independent hand calculations agree within 5 mm (192 / 161 / 456 mm).
 
 ## The design
 
+![Full SolidWorks assembly](media/cad_full_assembly.jpg)
+
 | | |
 |---|---|
 | ![](media/cad_1.png) | ![](media/cad_2.png) |
