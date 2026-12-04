@@ -1,6 +1,8 @@
 # G21 Stair-Climbing Wheelchair: CAD + Physics Simulation
 
-![Simulated backward stair ascent](media/climb.gif)
+<p align="center">
+  <img src="media/climb.gif" alt="Simulated backward stair ascent" width="600">
+</p>
 
 A tracked wheelchair with coaxial flippers and a self-leveling seat, designed for ME139 (UC Berkeley, Fall 2026). This repo holds the full-size **MuJoCo simulation** built from the team's **SolidWorks assembly**, used to test whether the flipper mechanism makes stair climbing stable.
 
