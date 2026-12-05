@@ -12,7 +12,7 @@ Climbing forward, the chair tips over: its support reaches only **190 mm** past 
 
 ![Flippers working vs stowed](figures/fig4_flipper_stabilization.png)
 
-Independent hand calculations agree within 5 mm (192 / 161 / 456 mm).
+Independent hand calculations agree within 5 mm (192 / 161 / 456 mm). See [Hand-calculation check](#hand-calculation-check).
 
 ## The design
 
@@ -48,7 +48,49 @@ Independent hand calculations agree within 5 mm (192 / 161 / 456 mm).
 3. **Crest.** The drive slows to 10%, and the flippers lower at 15°/s so the chassis rotates onto the landing.
 4. **Landing.** The chair levels out and stops.
 
+![Climb phases](figures/climb_phases.jpg)
+
+### Seat leveling
+
+The seat pivots on one pin, so a single actuator cancels the chassis pitch. With no roll axis (ρ = 0), the target seat angle reduces to tilting the seat back by exactly the chassis pitch:
+
+$$\psi_p = -\arctan\left(\frac{\sin\varphi}{\cos\varphi\,\cos\rho}\right) \;\xrightarrow{\;\rho = 0\;}\; \psi_p = -\varphi$$
+
+A PID loop turns the seat error into a seat rate, which is sent to the actuator as a speed (mm/s) through the crank geometry:
+
+$$u(t) = K_p\,e(t) + K_i\int_0^t e(\tau)\,d\tau + K_d\,\frac{de(t)}{dt}, \qquad K_p = 4.0,\; K_i = 1.5,\; K_d = 0.25$$
+
+| Result | Value |
+|---|---|
+| Max seat error, steady climb | ±1.4° |
+| RMS seat error on the stairs | 0.46° |
+| Max roll on the stairs | 0.05°, so pitch is the only axis that needs leveling |
+| Actuator | 3.5 kN, 40 mm/s (20 mm/s keeps ±2°; 10 mm/s lets the error grow to about 9°) |
+
 ![Baseline time series](figures/fig1_baseline_timeseries.png)
+
+## Hand-calculation check
+
+The team checked the simulation's tip-over result by hand, using free-body diagrams of the chair on the stairs.
+
+**Start of climb:** the rear drum is on the second nosing and the flipper tips are on the floor. The center of mass stays 214 mm inside the tipping point, giving a 463 N·m restoring moment and about 20° of pitch margin before tipping.
+
+![Hand calculation: start of climb](figures/hand_calc_start_of_climb.png)
+
+**During the climb:** this is the force balance on the 32.5° slope, plus the tip-over check about the lowest nosing. The chair is stable only if the support reaches at least one nosing pitch (331 mm) past the center of mass. The hand and simulation results agree within 5 mm for all three cases.
+
+![Hand calculation: during the climb](figures/hand_calc_during_climb.png)
+
+## Motor sizing
+
+Torque and speed demands from the simulation, per side at the gearmotor output after the 2.67:1 chain, are plotted against two candidate gearmotors' curves. Both cover the demand, and the simulation still climbs with each motor's limits applied.
+
+| Gearmotor, per side | Drive (max 79 N·m, 39 rpm) | Flipper (max 74 N·m, 16 rpm) | Sim with motor limit |
+|---|---|---|---|
+| Oriental BLV R 400 W, 100:1, brake | Covered | Covered | Climbs in 40.3 s |
+| Dunker BG 75 + PLG 75 HT, 80:1, brake | Covered | Covered | Climbs in 40.4 s |
+
+![Motor curves vs simulated demand](figures/motor_curves.png)
 
 ## Scenario sweep (one change from baseline each)
 
@@ -105,7 +147,7 @@ This writes `cad_mass.json`, `cad_parts.csv` and `cad_meshes/` next to the scrip
 ```
 sim/       model, controllers, sweep, plots, video, SolidWorks extraction
 data/      sweep.csv (18 scenarios), cad_parts.csv (per-part mass properties)
-figures/   result plots and the track-model diagram
+figures/   result plots, climb phases, hand calcs, motor curves, track model
 media/     climb GIF/video and CAD renders
 docs/      final presentation
 ```
